@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Cart</title>
+  </head>
+<body class="container mt-4">
+
+<h1>My Cart</h1>
+<p>Total Items in Cart: <strong>{{ count }}</strong></p>
+
+<div class="row">
+{% for i in data %}
+  <div class="col-md-4 mb-3">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title">{{ i.name }}</h5>
+        <p class="card-text">{{ i.description }}</p>
+        <p class="card-text">Price: ₹{{ i.price }}</p>
+        <a href="{% url 'remove' i.id %}" class="btn btn-danger">Remove</a>
+      </div>
+    </div>
+  </div>
+{% endfor %}
+</div>
+
+<h3>Total Amount: ₹{{ total }}</h3>
+
+<form method="post" action="{% url 'payment' %}">
+  {% csrf_token %}
+  <h1>Total Amount</h1>
+  <p class="card-text">{{total}}</p>
+  <input type="number" name="amount" value="{{total}}" hidden>
+  <button class="btn btn-success">Pay</button>
+</form>
+
+            {% if payment %}
+                <form action="{% url 'payment-status' %}" method="post">
+                    {% csrf_token %}
+                    <script
+                            src="https://checkout.razorpay.com/v1/checkout.js"
+                            data-key="rzp_test_pr99iascS1WRtU"
+                            data-amount="{{ payment.amount }}"
+                            data-currency="{{ payment.currency }}"
+                            data-order_id="{{ payment.id }}"
+                            data-buttontext="Pay with Razorpay"
+                            data-name="Neeraj Ecom"
+                            data-description="Thanku for visiting My Site"
+                            data-image="https://example.com/your_logo.jpg"
+                            data-prefill.name="Neeraj Kumar"   
+                            data-prefill.email="Neeraj.Patel@gmail.com"
+                            data-theme.color="#2520adff"
+                    ></script>
+                    <input type="hidden" custom="Hidden Element" name="hidden">
+                </form>
+            {% endif %}
+
+<a href="{% url 'landing' %}" class="btn btn-secondary mt-3">Back</a>
+
+</body>
+</html>

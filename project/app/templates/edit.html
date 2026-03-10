@@ -1,0 +1,14 @@
+<!doctype html>
+<html>
+<head>
+    <title>Edit Item</title>
+</head>
+<body class="container mt-4">
+<h1>Edit Item</h1>
+<form method="post">
+    {% csrf_token %}
+    {{ fm.as_p }}
+    <button type="submit" class="btn btn-primary">Update</button>
+</form>
+</body>
+</html>
